@@ -7,7 +7,7 @@ const {
   getInterviews,
   updateInterview,
   cancelInterview
-} = require("../controllers/interviewController");
+} = require("../controllers/interviewcontroller");
 
 const { protect } = require("../middleware/authMiddleware");
 

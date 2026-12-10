@@ -2,7 +2,7 @@
 const express = require("express");
 const router = express.Router();
 
-// Import Controller
+// Import controller
 const {
   getDashboardStats,
   getAllUsers,
@@ -10,7 +10,7 @@ const {
   deleteUser,
   getAllJobs,
   getAllApplications
-} = require("../controllers/adminController");
+} = require("../controllers/admincontroller");
 
 // Import Middleware
 const { protect } = require("../middleware/authMiddleware");

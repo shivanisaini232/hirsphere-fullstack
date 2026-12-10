@@ -5,7 +5,7 @@ const {
   saveJob,
   getSavedJobs,
   removeSavedJob
-} = require("../Controllers/savedjobController");
+} = require("../controllers/savedjobcontroller");
 
 const { protect } = require("../middleware/authMiddleware");
 const { candidateOnly } = require("../middleware/roleMiddleware");

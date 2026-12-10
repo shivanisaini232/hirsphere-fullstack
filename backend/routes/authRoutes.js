@@ -6,7 +6,7 @@ const {
   registerUser,
   loginUser,
   getProfile
-} = require("../Controllers/authController");
+} = require("../controllers/authcontroller");
 
 const { protect } = require("../middleware/authMiddleware");
 

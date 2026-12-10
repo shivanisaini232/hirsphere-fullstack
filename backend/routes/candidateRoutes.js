@@ -2,12 +2,12 @@
 const express = require("express");
 const router = express.Router();
 
-// Import Controller Functions
+// Import controller Functions
 const {
   getCandidateProfile,
   updateCandidateProfile,
   getCandidateDashboard
-} = require("../controllers/candidateController");
+} = require("../controllers/candidatecontroller");
 
 // Import Middleware
 const { protect } = require("../middleware/authMiddleware");

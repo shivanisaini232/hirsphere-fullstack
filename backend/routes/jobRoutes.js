@@ -2,14 +2,14 @@
 const express = require("express");
 const router = express.Router();
 
-// Import Job Controller
+// Import Job controller
 const {
   createJob,
   getJobs,
   getJobById,
   updateJob,
   deleteJob
-} = require("../Controllers/jobController");
+} = require("../controllers/jobcontroller");
 
 // Import Authentication Middleware
 const { protect } = require("../middleware/authMiddleware");

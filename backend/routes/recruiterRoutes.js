@@ -2,14 +2,14 @@
 const express = require("express");
 const router = express.Router();
 
-// Import Controller
+// Import controller
 const {
   getRecruiterProfile,
   updateRecruiterProfile,
   getRecruiterJobs,
   getRecruiterApplications,
   getRecruiterDashboard
-} = require("../controllers/recruiterController");
+} = require("../controllers/recruitercontroller");
 
 // Import Middleware
 const { protect } = require("../middleware/authMiddleware");
