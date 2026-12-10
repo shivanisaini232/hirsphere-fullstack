@@ -37,3 +37,4 @@ router.get("/applications", protect, adminOnly, getAllApplications);
 module.exports = router;
 
 
+

@@ -9,7 +9,7 @@ const {
   getRecruiterJobs,
   getRecruiterApplications,
   getRecruiterDashboard
-} = require("../controllers/recruitercontroller");
+} = require("../controllers/recruiterController");
 
 // Import Middleware
 const { protect } = require("../middleware/authMiddleware");
@@ -31,5 +31,6 @@ router.get("/jobs", protect, recruiterOnly, getRecruiterJobs);
 router.get("/applications", protect, recruiterOnly, getRecruiterApplications);
 
 module.exports = router;
+
 
 

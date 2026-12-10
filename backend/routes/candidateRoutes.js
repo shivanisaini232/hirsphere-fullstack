@@ -7,7 +7,7 @@ const {
   getCandidateProfile,
   updateCandidateProfile,
   getCandidateDashboard
-} = require("../controllers/candidatecontroller");
+} = require("../controllers/candidateController");
 
 // Import Middleware
 const { protect } = require("../middleware/authMiddleware");
@@ -38,5 +38,6 @@ router.get(
 );
 
 module.exports = router;
+
 
 

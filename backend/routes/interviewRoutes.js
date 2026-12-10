@@ -7,7 +7,7 @@ const {
   getInterviews,
   updateInterview,
   cancelInterview
-} = require("../controllers/interviewcontroller");
+} = require("../controllers/interviewController");
 
 const { protect } = require("../middleware/authMiddleware");
 
@@ -28,5 +28,6 @@ router.put("/:id", protect, recruiterOnly, updateInterview);
 router.delete("/:id", protect, recruiterOnly, cancelInterview);
 
 module.exports = router;
+
 
 
