@@ -10,7 +10,7 @@ const {
   deleteUser,
   getAllJobs,
   getAllApplications
-} = require("../controllers/admincontroller");
+} = require("../controllers/adminController");
 
 // Import Middleware
 const { protect } = require("../middleware/authMiddleware");
@@ -35,3 +35,5 @@ router.get("/jobs", protect, adminOnly, getAllJobs);
 router.get("/applications", protect, adminOnly, getAllApplications);
 
 module.exports = router;
+
+

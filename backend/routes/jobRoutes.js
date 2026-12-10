@@ -9,7 +9,7 @@ const {
   getJobById,
   updateJob,
   deleteJob
-} = require("../controllers/jobcontroller");
+} = require("../controllers/jobController");
 
 // Import Authentication Middleware
 const { protect } = require("../middleware/authMiddleware");
@@ -43,3 +43,5 @@ router.put("/:id", protect, recruiterOnly, updateJob);
 router.delete("/:id", protect, recruiterOnly, deleteJob);
 
 module.exports = router;
+
+

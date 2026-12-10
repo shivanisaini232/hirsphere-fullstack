@@ -31,3 +31,5 @@ router.get("/jobs", protect, recruiterOnly, getRecruiterJobs);
 router.get("/applications", protect, recruiterOnly, getRecruiterApplications);
 
 module.exports = router;
+
+

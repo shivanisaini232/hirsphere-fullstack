@@ -194,3 +194,4 @@ exports.getRecruiterApplications = async (req, res) => {
     });
   }
 };
+

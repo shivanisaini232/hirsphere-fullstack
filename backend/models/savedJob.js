@@ -25,3 +25,5 @@ savedJobSchema.index(
 );
 
 module.exports = mongoose.model("SavedJob", savedJobSchema);
+
+

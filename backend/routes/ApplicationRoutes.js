@@ -7,7 +7,7 @@ const {
   getMyApplications,
   getJobApplications,
   updateApplicationStatus
-} = require("../controllers/applicationcontroller");
+} = require("../controllers/applicationController");
 
 const { protect } = require("../middleware/authMiddleware");
 
@@ -34,3 +34,5 @@ router.put(
 );
 
 module.exports = router;
+
+

@@ -5,7 +5,7 @@ const {
   saveJob,
   getSavedJobs,
   removeSavedJob
-} = require("../controllers/savedjobcontroller");
+} = require("../controllers/savedjobController");
 
 const { protect } = require("../middleware/authMiddleware");
 const { candidateOnly } = require("../middleware/roleMiddleware");
@@ -17,3 +17,4 @@ router.get("/", protect, candidateOnly, getSavedJobs);
 router.delete("/:jobId", protect, candidateOnly, removeSavedJob);
 
 module.exports = router;
+

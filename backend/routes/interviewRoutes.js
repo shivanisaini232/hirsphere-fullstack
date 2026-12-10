@@ -28,3 +28,5 @@ router.put("/:id", protect, recruiterOnly, updateInterview);
 router.delete("/:id", protect, recruiterOnly, cancelInterview);
 
 module.exports = router;
+
+
