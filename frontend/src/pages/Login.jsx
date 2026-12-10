@@ -7,7 +7,7 @@ import {
   LockKeyhole,
 } from "lucide-react";
 
-import { useAuth } from "../Context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 
 export default function Login() {

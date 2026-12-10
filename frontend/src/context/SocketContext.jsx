@@ -7,7 +7,7 @@ import {
 } from "react";
 
 import { io } from "socket.io-client";
-import { useAuth } from "../Context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 const SocketContext = createContext(null);
 

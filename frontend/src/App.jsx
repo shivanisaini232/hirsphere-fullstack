@@ -1,12 +1,12 @@
 
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import { AuthProvider, useAuth } from "./Context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import { SocketProvider } from "./context/SocketContext";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import Navbar from "./components/Navbar";
-import "./APP.css";
+import "./App.css";
 
 // Home
 import Home from "./pages/Home";
