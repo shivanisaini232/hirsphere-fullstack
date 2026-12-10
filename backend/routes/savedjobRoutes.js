@@ -19,3 +19,4 @@ router.delete("/:jobId", protect, candidateOnly, removeSavedJob);
 module.exports = router;
 
 
+
