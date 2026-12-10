@@ -29,7 +29,7 @@ function Navbar() {
           </>
         ) : (
           <>
-            <Link to="/dashboard">Dashboard</Link>
+            <Link to="/go-to-dashboard">Dashboard</Link>
             <button onClick={handleLogout}>Logout</button>
           </>
         )}
