@@ -2701,3 +2701,571 @@ footer p {
     font-size: 27px;
   }
 }
+
+/* ================================
+   RECRUITER DASHBOARD
+================================ */
+
+.recruiter-dashboard {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f4f5fb;
+  color: #191a23;
+}
+
+/* Dashboard Heading */
+
+.recruiter-dashboard h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.recruiter-dashboard p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+/* Dashboard Cards */
+
+.recruiter-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.recruiter-stat-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eeeeee;
+  transition: 0.3s ease;
+}
+
+.recruiter-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+}
+
+.recruiter-stat-card h3 {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.recruiter-stat-card h2 {
+  font-size: 32px;
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* Dashboard Sections */
+
+.recruiter-section {
+  background: #fff;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.recruiter-section h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #191a23;
+}
+
+/* Recruiter Buttons */
+
+.recruiter-dashboard button {
+  background: #4f46e5;
+  color: white;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.recruiter-dashboard button:hover {
+  background: #3730a3;
+}
+
+/* Recruiter Tables */
+
+.recruiter-dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.recruiter-dashboard th,
+.recruiter-dashboard td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.recruiter-dashboard th {
+  background: #f8f8ff;
+  color: #444;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .recruiter-dashboard {
+    padding: 20px;
+  }
+
+  .recruiter-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Job Title ke neeche Company ka naam */
+.manage-jobs-company {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* Manage Jobs - Post New Job Button fix */
+.manage-jobs-add-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+  color: white !important;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+/* ===== RECRUITER DASHBOARD - EXACT CSS FOR THIS JSX ===== */
+.recruiter-dashboard {
+  padding: 24px 32px;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Header */
+.recruiter-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.recruiter-dashboard-subtitle {
+  color: #7c3aed !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0 0 4px 0 !important;
+}
+
+.recruiter-dashboard-header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.recruiter-dashboard-header p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 4px 0 0 0;
+}
+
+.recruiter-post-job-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: white !important;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+/* 4 Cards - Active Jobs / Applicants / Shortlisted / Interviews */
+.recruiter-stats-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.recruiter-stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.recruiter-stat-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  margin: 0;
+}
+
+.recruiter-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.recruiter-stat-card p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Neeche wala 2 Box */
+.recruiter-dashboard-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.recruiter-dashboard-section {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  flex: 1;
+}
+
+.recruiter-section-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+}
+
+/* Quick Actions */
+.recruiter-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recruiter-action-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  padding: 14px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.recruiter-action-card:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.recruiter-action-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.recruiter-action-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 2px 0;
+}
+
+.recruiter-action-card p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Recent Activity - Empty */
+.recruiter-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.recruiter-empty-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.recruiter-empty-state h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 6px 0;
+}
+
+.recruiter-empty-state p {
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .recruiter-stats-grid { flex-wrap: wrap; }
+  .recruiter-stat-card { min-width: 45%; }
+  .recruiter-dashboard-content { flex-direction: column; }
+  .recruiter-dashboard-header { flex-direction: column; }
+}
+/* ===== MANAGE JOBS - EXACT CSS FOR THIS JSX ===== */
+.manage-jobs-page {
+  padding: 28px 32px;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Header */
+.manage-jobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.manage-jobs-subtitle {
+  color: #7c3aed !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 6px 0 !important;
+}
+
+.manage-jobs-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.manage-jobs-header p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 6px 0 0 0;
+}
+
+.manage-jobs-add-btn {
+  display: inline-flex !important;
+  align-items: center;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+  color: white !important;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+}
+
+/* Total / Active / Closed - 3 Cards */
+.manage-jobs-summary {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.manage-jobs-summary > div {
+  background: white;
+  padding: 20px 22px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border: 1px solid #f1f5f9;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.manage-jobs-summary span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.manage-jobs-summary strong {
+  color: #0f172a;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Table Card */
+.manage-jobs-table-wrapper {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.manage-jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.manage-jobs-table thead th {
+  background: #f8fafc;
+  text-align: left;
+  padding: 15px 20px;
+  font-size: 12px;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.manage-jobs-table tbody tr:hover {
+  background: #fcfcff;
+}
+
+.manage-jobs-table tbody td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #f8fafc;
+  font-size: 14px;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.manage-jobs-table tbody td:first-child strong {
+  display: block;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.manage-jobs-company {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+/* Status */
+.manage-jobs-status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 70px;
+  text-align: center;
+}
+
+.manage-jobs-status.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.manage-jobs-status.closed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* View / Close / Delete */
+.manage-jobs-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.manage-jobs-view-btn,
+.manage-jobs-close-btn,
+.manage-jobs-delete-btn {
+  padding: 7px 13px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  margin: 0 !important;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.manage-jobs-view-btn {
+  background: #e0e7ff !important;
+  color: #4338ca !important;
+}
+
+.manage-jobs-close-btn {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+.manage-jobs-delete-btn {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+/* Empty */
+.manage-jobs-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.manage-jobs-empty h2 {
+  color: #0f172a;
+  margin: 0 0 8px 0;
+}
+
+.manage-jobs-empty p {
+  color: #94a3b8;
+  margin: 0 0 16px 0;
+}
+
+@media (max-width: 768px) {
+  .manage-jobs-summary { flex-direction: column; }
+  .manage-jobs-header { flex-direction: column; }
+}
+ 
+
+
+
+
