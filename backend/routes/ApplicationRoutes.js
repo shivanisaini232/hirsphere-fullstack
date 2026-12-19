@@ -7,7 +7,7 @@ const {
   getMyApplications,
   getJobApplications,
   updateApplicationStatus
-} = require("../controllers/applicationController");
+} = require("../controllers/ApplicationController");
 
 const { protect } = require("../middleware/authMiddleware");
 

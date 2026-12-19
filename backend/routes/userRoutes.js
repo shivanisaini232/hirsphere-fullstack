@@ -11,11 +11,11 @@ const {
 const {
     getProfile,
     updateProfile
-} = require("../controllers/profileController");
+} = require("../controllers/ProfileController");
 
 const {
     getRecruiterDashboard
-} = require("../controllers/recruiterDashboardController");
+} = require("../controllers/RecruiterDashboardController");
 
 const resumeUpload = require("../middleware/uploadMiddleware");
 
