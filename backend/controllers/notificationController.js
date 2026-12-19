@@ -1,5 +1,5 @@
 
-const Notification = require("../models/notification");
+const Notification = require("../models/Notification");
 const mongoose = require("mongoose");
 
 // GET MY NOTIFICATIONS

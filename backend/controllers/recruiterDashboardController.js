@@ -1,7 +1,7 @@
 
 const Job = require("../models/Job");
 const Application = require("../models/Application");
-const Interview = require("../models/interview");
+const Interview = require("../models/Interview");
 
 const getRecruiterDashboard = async (req, res) => {
     try {

@@ -1,6 +1,6 @@
 
 const Evaluation = require("../models/evaluation");
-const Interview = require("../models/interview");
+const Interview = require("../models/Interview");
 
 // Create evaluation
 const createEvaluation = async (req, res) => {

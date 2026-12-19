@@ -1,6 +1,6 @@
 
 const mongoose = require("mongoose");
-const Interview = require("../models/interview");
+const Interview = require("../models/Interview");
 const Application = require("../models/Application");
 const Job = require("../models/Job");
 
