@@ -1,6 +1,6 @@
 
 const SavedJob = require("../models/savedJob");
-const Job = require("../models/Job");
+const Job = require("../models/job.");
 const mongoose = require("mongoose");
 
 // SAVE JOB

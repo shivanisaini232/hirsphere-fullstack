@@ -1,8 +1,8 @@
 
 const mongoose = require("mongoose");
-const Interview = require("../models/Interview");
-const Application = require("../models/Application");
-const Job = require("../models/Job");
+const Interview = require("../models/interview");
+const Application = require("../models/application");
+const Job = require("../models/job");
 
 // CREATE INTERVIEW
 exports.createInterview = async (req, res) => {

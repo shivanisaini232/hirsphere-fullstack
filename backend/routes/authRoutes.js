@@ -5,22 +5,26 @@ const router = express.Router();
 const {
   registerUser,
   loginUser,
-  getProfile
+  getProfile,
+  forgotPassword,
+  resetPassword
 } = require("../controllers/authController");
 
 const { protect } = require("../middleware/authMiddleware");
 
-// Register User
+// Register
 router.post("/register", registerUser);
 
-// Login User
+// Login
 router.post("/login", loginUser);
 
-// Get Logged-in User Profile
+// Get logged-in profile
 router.get("/profile", protect, getProfile);
 
+// Forgot Password
+router.post("/forgot-password", forgotPassword);
+
+// Reset Password
+router.put("/reset-password/:token", resetPassword);
+
 module.exports = router;
-
-
-
-

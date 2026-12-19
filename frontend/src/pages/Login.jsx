@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -8,7 +7,6 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
-
 
 export default function Login() {
   const navigate = useNavigate();
@@ -46,9 +44,9 @@ export default function Login() {
       if (role === "admin") {
         navigate("/admin/dashboard");
       } else if (role === "recruiter") {
-        navigate("/recruiter/dashboard");
+        navigate("/recruiter-dashboard");
       } else if (role === "candidate") {
-        navigate("/candidate/dashboard");
+        navigate("/dashboard");
       } else {
         navigate("/dashboard");
       }
@@ -119,6 +117,10 @@ export default function Login() {
                 required
               />
             </div>
+          </div>
+
+          <div className="login-forgot">
+            <Link to="/forgot-password">Forgot Password?</Link>
           </div>
 
           {error && (

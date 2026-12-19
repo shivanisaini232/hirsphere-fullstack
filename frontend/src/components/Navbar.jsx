@@ -6,6 +6,15 @@ function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
+  const role = user?.role?.toLowerCase();
+
+  const dashboardPath =
+    role === "admin"
+      ? "/admin/dashboard"
+      : role === "recruiter"
+      ? "/recruiter-dashboard"
+      : "/dashboard";
+
   const handleLogout = () => {
     logout();
     navigate("/login");
@@ -13,14 +22,13 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-      <h2>HireSphere</h2>
+      <Link to="/" className="navbar-brand">
+        <h2>HireSphere</h2>
+      </Link>
 
       <div className="nav-links">
         <Link to="/">Home</Link>
-
-        {user && user.role === "candidate" && (
-          <Link to="/jobs">Jobs</Link>
-        )}
+        <Link to="/jobs">Jobs</Link>
 
         {!user ? (
           <>
@@ -29,8 +37,10 @@ function Navbar() {
           </>
         ) : (
           <>
-            <Link to="/go-to-dashboard">Dashboard</Link>
-            <button onClick={handleLogout}>Logout</button>
+            <Link to={dashboardPath}>Dashboard</Link>
+            <button onClick={handleLogout}>
+              Logout
+            </button>
           </>
         )}
       </div>

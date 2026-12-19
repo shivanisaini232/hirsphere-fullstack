@@ -1,5 +1,5 @@
 
-const Company = require("../models/Company");
+const Company = require("../models/company");
 const mongoose = require("mongoose");
 
 // CREATE COMPANY
@@ -158,7 +158,34 @@ exports.deleteCompany = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
-
-
-
+// GET MY COMPANIES
+exports.getMyCompanies = async (req, res) => {
+  try {
+    const companies = await Company.find({ owner: req.user.id });
+    res.status(200).json({ companies });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+// GET PENDING COMPANIES
+exports.getPendingCompanies = async (req, res) => {
+  try {
+    const companies = await Company.find({ status: "Pending" });
+    res.status(200).json({ companies });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+// APPROVE COMPANY
+exports.approveCompany = async (req, res) => {
+  try {
+    const company = await Company.findByIdAndUpdate(
+      req.params.id,
+      { status: "approved" },
+      { new: true }
+    );
+    res.status(200).json({ company });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

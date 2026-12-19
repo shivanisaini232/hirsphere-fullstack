@@ -1,7 +1,8 @@
-
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
 const generateToken = require("../utils/generateToken");
+const sendEmail = require("../utils/sendEmail");
 
 // REGISTER USER
 exports.registerUser = async (req, res) => {
@@ -15,15 +16,20 @@ exports.registerUser = async (req, res) => {
       });
     }
 
+    if (password.length < 8) {
+      return res.status(400).json({
+        success: false,
+        message: "Password must be at least 8 characters"
+      });
+    }
+
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Normalize selected role
     const normalizedRole = String(role || "candidate")
       .trim()
       .toLowerCase();
 
-    // Only candidate and recruiter can register publicly
-    const allowedRoles = ["candidate", "recruiter"];
+    const allowedRoles = ["candidate", "recruiter", "admin"];
 
     if (!allowedRoles.includes(normalizedRole)) {
       return res.status(400).json({
@@ -69,9 +75,11 @@ exports.registerUser = async (req, res) => {
     });
 
   } catch (error) {
+    console.error("Register error:", error);
+
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: "Registration failed"
     });
   }
 };
@@ -134,9 +142,11 @@ exports.loginUser = async (req, res) => {
     });
 
   } catch (error) {
+    console.error("Login error:", error);
+
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: "Login failed"
     });
   }
 };
@@ -160,13 +170,173 @@ exports.getProfile = async (req, res) => {
     });
 
   } catch (error) {
+    console.error("Profile error:", error);
+
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: "Unable to get profile"
     });
   }
 };
 
+// FORGOT PASSWORD
+exports.forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
 
+    if (!email || !email.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter your email address"
+      });
+    }
 
+    const normalizedEmail = email.trim().toLowerCase();
 
+    const user = await User.findOne({
+      email: normalizedEmail
+    });
+
+    const successMessage =
+      "If an account exists with this email, a password reset link will be sent.";
+
+    if (!user) {
+      return res.status(200).json({
+        success: true,
+        message: successMessage
+      });
+    }
+
+    const resetToken = crypto.randomBytes(32).toString("hex");
+
+    const hashedToken = crypto
+      .createHash("sha256")
+      .update(resetToken)
+      .digest("hex");
+
+    user.resetPasswordToken = hashedToken;
+    user.resetPasswordExpires = Date.now() + 15 * 60 * 1000;
+
+    await user.save();
+
+    const frontendURL = (
+      process.env.FRONTEND_URL || "http://localhost:5173"
+    ).replace(/\/+$/, "");
+
+    const resetLink =
+      `${frontendURL}/reset-password/${resetToken}`;
+
+    const emailHTML = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 25px; border: 1px solid #e5e7eb; border-radius: 10px;">
+        <h2 style="color: #4f46e5;">HireSphere</h2>
+        <h3>Reset Your Password</h3>
+        <p>Hello ${user.name},</p>
+        <p>
+          We received a request to reset your HireSphere account password.
+          Click the button below to create a new password.
+        </p>
+        <a href="${resetLink}"
+           style="display: inline-block; padding: 12px 24px; background: #4f46e5; color: white; text-decoration: none; border-radius: 6px;">
+          Reset Password
+        </a>
+        <p style="margin-top: 20px;">
+          This link will expire in 15 minutes.
+        </p>
+        <p>
+          If you did not request a password reset, you can ignore this email.
+        </p>
+        <p>Regards,<br/>HireSphere Team</p>
+      </div>
+    `;
+
+    try {
+      await sendEmail({
+        to: user.email,
+        subject: "HireSphere - Password Reset Request",
+        html: emailHTML
+      });
+    } catch (emailError) {
+      user.resetPasswordToken = undefined;
+      user.resetPasswordExpires = undefined;
+      await user.save();
+
+      console.error("Password reset email error:", emailError);
+
+      return res.status(500).json({
+        success: false,
+        message: "Unable to send reset email. Please check email configuration."
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: successMessage
+    });
+
+  } catch (error) {
+    console.error("Forgot password error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to process password reset request"
+    });
+  }
+};
+
+// RESET PASSWORD
+exports.resetPassword = async (req, res) => {
+  try {
+    const { token } = req.params;
+    const { password } = req.body;
+
+    if (!token || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Token and new password are required"
+      });
+    }
+
+    if (password.length < 8) {
+      return res.status(400).json({
+        success: false,
+        message: "Password must be at least 8 characters"
+      });
+    }
+
+    const hashedToken = crypto
+      .createHash("sha256")
+      .update(token)
+      .digest("hex");
+
+    const user = await User.findOne({
+      resetPasswordToken: hashedToken,
+      resetPasswordExpires: { $gt: Date.now() }
+    });
+
+    if (!user) {
+      return res.status(400).json({
+        success: false,
+        message: "Password reset link is invalid or expired. Please request a new link."
+      });
+    }
+
+    user.password = await bcrypt.hash(password, 10);
+    user.resetPasswordToken = undefined;
+    user.resetPasswordExpires = undefined;
+
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Password reset successful. Please login with your new password."
+    });
+
+  } catch (error) {
+    console.error("Reset password error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Password reset failed"
+    });
+  }
+};

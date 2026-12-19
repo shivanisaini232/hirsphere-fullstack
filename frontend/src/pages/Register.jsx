@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-
 const Register = () => {
   const navigate = useNavigate();
   const { register } = useAuth();
@@ -38,7 +37,7 @@ const Register = () => {
         email: formData.email,
         phone: formData.phone,
         password: formData.password,
-        role: formData.accountType, // candidate ya recruiter
+        role: formData.accountType, // candidate ya recruiter ya admin
       };
 
       await register(dataToSend);
@@ -106,6 +105,7 @@ const Register = () => {
             >
               <option value="candidate">Candidate</option>
               <option value="recruiter">Recruiter</option>
+              <option value="admin">Admin</option>
             </select>
           </div>
 

@@ -4,8 +4,8 @@ import { useState } from "react";
 const sampleApplicants = [
   {
     id: 1,
-    name: "Aarav Sharma",
-    email: "aarav@example.com",
+    name: "jatin",
+    email: "jatin@example.com",
     jobTitle: "Frontend Developer",
     appliedDate: "2026-11-28",
     status: "Applied",
@@ -20,8 +20,8 @@ const sampleApplicants = [
   },
   {
     id: 3,
-    name: "Rahul Singh",
-    email: "rahul@example.com",
+    name: "  Daksh Singh",
+    email: "daksh@example.com",
     jobTitle: "Frontend Developer",
     appliedDate: "2026-11-26",
     status: "Interview",
@@ -56,7 +56,7 @@ function Applicants() {
           <p>Review and manage candidates who applied for your jobs.</p>
         </div>
 
-        <Link to="/recruiter/dashboard" className="applicants-back-btn">
+        <Link to="/recruiter-dashboard" className="applicants-back-btn">
           Back to Dashboard
         </Link>
       </div>

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 
-
 function RecruiterDashboard() {
   const stats = [
     {
@@ -64,7 +63,7 @@ function RecruiterDashboard() {
               </div>
             </Link>
 
-            <Link to="/recruiter/jobs" className="recruiter-action-card">
+            <Link to="/manage-jobs" className="recruiter-action-card">
               <span className="recruiter-action-icon">▤</span>
               <div>
                 <h3>Manage Jobs</h3>
@@ -72,10 +71,7 @@ function RecruiterDashboard() {
               </div>
             </Link>
 
-            <Link
-              to="/recruiter/applicants"
-              className="recruiter-action-card"
-            >
+            <Link to="/applicants" className="recruiter-action-card">
               <span className="recruiter-action-icon">♙</span>
               <div>
                 <h3>View Applicants</h3>
