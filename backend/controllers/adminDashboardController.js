@@ -1,6 +1,6 @@
 
 const User = require("../models/User");
-const Company = require("../models/company");
+const Company = require("../models/Company");
 const Job = require("../models/job");
 const Application = require("../models/application");
 
