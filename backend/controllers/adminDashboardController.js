@@ -1,8 +1,8 @@
 
 const User = require("../models/User");
 const Company = require("../models/Company");
-const Job = require("../models/job");
-const Application = require("../models/application");
+const Job = require("../models/Job");
+const Application = require("../models/Application");
 
 const getAdminDashboard = async (req, res) => {
     try {
