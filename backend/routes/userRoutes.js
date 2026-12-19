@@ -11,7 +11,7 @@ const {
 const {
     getProfile,
     updateProfile
-} = require("../controllers/ProfileController");
+} = require("../controllers/profileController");
 
 const {
     getRecruiterDashboard

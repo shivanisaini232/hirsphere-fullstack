@@ -3,7 +3,7 @@ const router = express.Router();
 
 const {
     getRecruiterDashboard
-} = require("../controllers/recruiterDashboardController");
+} = require("../controllers/RecruiterDashboardController");
 
 const { protect } = require("../middleware/authMiddleware");
 const { authorizeRoles } = require("../middleware/roleMiddleware");
