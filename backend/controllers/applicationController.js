@@ -1,7 +1,7 @@
 
 const mongoose = require("mongoose");
-const Application = require("../models/application");
-const Job = require("../models/job");
+const Application = require("../models/Application");
+const Job = require("../models/Job");
 
 // APPLY FOR JOB
 exports.applyJob = async (req, res) => {

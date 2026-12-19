@@ -1,6 +1,6 @@
 
 const mongoose = require("mongoose");
-const Job = require("../models/job");
+const Job = require("../models/Job");
 
 // CREATE JOB
 exports.createJob = async (req, res) => {

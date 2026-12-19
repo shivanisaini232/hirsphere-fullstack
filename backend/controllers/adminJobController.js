@@ -1,6 +1,6 @@
 
 const mongoose = require("mongoose");
-const Job = require("../models/job");
+const Job = require("../models/Job");
 
 // Get all jobs or filter by moderation status
 const getAllAdminJobs = async (req, res) => {
