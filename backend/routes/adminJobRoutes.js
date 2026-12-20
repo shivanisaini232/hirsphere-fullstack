@@ -10,7 +10,7 @@ const {
     approveJob,
     rejectJob,
     deleteAdminJob
-} = require("../controllers/adminJobController");
+} = require("../controllers/AdminJobController");
 
 router.use(protect, authorizeRoles("admin"));
 
