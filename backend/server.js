@@ -34,9 +34,11 @@ app.use(helmet());
 
 // 2. CORS configuration
 const allowedOrigins = [
-  "http://localhost:5173",
-  process.env.FRONTEND_URL,
-  "https://hire-sphere-mern-ats.vercel.app" // explicitly added live URL
+    "http://localhost:5173",
+    process.env.FRONTEND_URL,
+    "https://hire-sphere-mern-ats.vercel.app",
+    "https://frontend-15swox30k-hiresphere1.vercel.app"
+
 ].filter(Boolean);
 
 app.use(cors({
