@@ -22,7 +22,7 @@ const resumeUpload = require("../middleware/uploadMiddleware");
 const {
     uploadResume,
     getResume
-} = require("../controllers/resumeController");
+} = require("../controllers/ResumeController");
 
 // Candidate profile routes
 router.get(
