@@ -24,31 +24,30 @@ const adminDashboardRoutes = require("./routes/adminDashboardRoutes");
 const recruiterDashboardRoutes = require("./routes/recruiterDashboardRoutes");
 
 const app = express();
-const server = http.createServer(app);
-const io = initializeSocket(server);
-
-app.set("io", io);
 
 // 1. Security headers
 app.use(helmet());
 
-// 2. CORS configuration
+// 2. CORS configuration - FIXED for all Vercel previews
 const allowedOrigins = [
     "http://localhost:5173",
     process.env.FRONTEND_URL,
     "https://hire-sphere-mern-ats.vercel.app",
     "https://frontend-15swox30k-hiresphere1.vercel.app"
-
 ].filter(Boolean);
 
 app.use(cors({
   origin: (origin, callback) => {
     // Allow requests with no origin (like Postman or server-to-server requests)
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
       return callback(null, true);
     }
     return callback(new Error("Not allowed by CORS"));
-  }
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
 // 3. Parse JSON
@@ -81,7 +80,6 @@ app.use("/api/admin/users", adminUserRoutes);
 app.use("/api/admin/jobs", adminJobRoutes);
 app.use("/api/recruiter/dashboard", recruiterDashboardRoutes);
 app.use("/api/admin/dashboard", adminDashboardRoutes);
-
 
 // 6. Home route
 app.get("/", (req, res) => {
@@ -117,8 +115,6 @@ app.use((error, req, res, next) => {
 });
 
 // 9. Start server after database connection
-
-// 9. Start server after database connection
 const startServer = async () => {
     try {
         await connectDB();
@@ -147,4 +143,3 @@ const startServer = async () => {
 };
 
 startServer();
-
