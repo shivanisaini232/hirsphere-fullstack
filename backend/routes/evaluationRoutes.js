@@ -10,7 +10,7 @@ const {
     getInterviewEvaluations,
     getRecruiterEvaluations,
     updateEvaluation
-} = require("../controllers/evaluationController");
+} = require("../controllers/EvaluationController");
 
 router.post(
     "/",

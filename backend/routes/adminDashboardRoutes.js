@@ -6,7 +6,7 @@ const { authorizeRoles } = require("../middleware/roleMiddleware");
 
 const {
     getAdminDashboard
-} = require("../controllers/adminDashboardController");
+} = require("../controllers/AdminDashboardController");
 
 router.use(protect, authorizeRoles("admin"));
 

@@ -9,7 +9,7 @@ const {
   getJobById,
   updateJob,
   deleteJob
-} = require("../controllers/jobController");
+} = require("../controllers/JobController");
 
 // Import Authentication Middleware
 const { protect } = require("../middleware/authMiddleware");

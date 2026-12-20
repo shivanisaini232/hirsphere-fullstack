@@ -11,7 +11,7 @@ const {
     getPendingCompanies,
     approveCompany,
     getCompanyById,
-} = require("../controllers/companyController");
+} = require("../controllers/CompanyController");
 
 // Recruiter routes
 router.post(

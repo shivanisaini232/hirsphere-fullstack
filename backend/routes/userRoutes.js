@@ -6,12 +6,12 @@ const { protect } = require("../middleware/authMiddleware");
 const { authorizeRoles } = require("../middleware/roleMiddleware");
 const {
     getAdminDashboard
-} = require("../controllers/adminDashboardController");
+} = require("../controllers/AdminDashboardController");
 
 const {
     getProfile,
     updateProfile
-} = require("../controllers/profileController");
+} = require("../controllers/ProfileController");
 
 const {
     getRecruiterDashboard

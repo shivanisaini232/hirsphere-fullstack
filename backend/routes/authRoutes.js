@@ -8,7 +8,7 @@ const {
   getProfile,
   forgotPassword,
   resetPassword
-} = require("../controllers/authController");
+} = require("../controllers/AuthController");
 
 const { protect } = require("../middleware/authMiddleware");
 

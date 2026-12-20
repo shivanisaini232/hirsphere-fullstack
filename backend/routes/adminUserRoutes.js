@@ -9,7 +9,7 @@ const {
     getAllUsers,
     getUserById,
     updateUserStatus
-} = require("../controllers/adminUserController");
+} = require("../controllers/AdminUserController");
 
 // All routes require admin authentication
 router.use(protect, authorizeRoles("admin"));
